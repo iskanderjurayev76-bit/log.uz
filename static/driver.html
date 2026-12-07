@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Iskandar TMS — Driver Mobil Ilovasi</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    body {
+      background: #0f172a;
+      margin: 0;
+    }
+    .mobile-wrap {
+      max-width: 500px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+    }
+    .mobile-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .mobile-body {
+      flex: 1;
+      padding: 14px 14px 82px;
+      overflow-y: auto;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 500px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 40;
+      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
+    }
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 4px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .bnav-btn.active {
+      color: var(--primary);
+      background: #eff6ff;
+    }
+    .load-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-wrap">
+    <!-- DRIVER LOGIN -->
+    <div id="drv-login-view" style="padding:24px 18px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+      <div class="card">
+        <div class="login-brand">
+          <div class="brand-logo">DR</div>
+          <div>
+            <h2 style="margin:0;font-size:19px;">Driver Mobil Ilovasi</h2>
+            <div style="font-size:12px;color:var(--text-muted);">Iskandar TMS Haydovchi Paneli</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);margin:8px 0 16px;">
+          Yuklarni qabul qilish, status yangilash, BOL/POD rasmini yuborish, GPS va dispetcher bilan chat.
+        </p>
+
+        <form id="drv-login-form">
+          <div class="form-group">
+            <label for="drv-username">Haydovchi Logini</label>
+            <input id="drv-username" type="text" placeholder="driver1" required>
+          </div>
+          <div class="form-group">
+            <label for="drv-password">Parol</label>
+            <input id="drv-password" type="password" value="123456" required>
+          </div>
+          <div id="drv-login-err" class="alert-item danger hidden"></div>
+          <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+        </form>
+
+        <div class="demo-roles">
+          <div class="demo-roles-title">Tezkor Driver Demo Kirish</div>
+          <div class="demo-grid">
+            <button type="button" class="demo-btn drv-demo" data-user="driver1">Sardor (driver1)</button>
+            <button type="button" class="demo-btn drv-demo" data-user="driver2">Jasur (driver2)</button>
+            <button type="button" class="demo-btn drv-demo" data-user="driver3">Bobur (driver3)</button>
+          </div>
+          <div style="margin-top:12px;text-align:center;">
+            <a href="/" class="btn btn-outline btn-sm btn-block">Asosiy Web Panelga Qaytish (/)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRIVER APP SHELL -->
+    <div id="drv-app-view" class="hidden" style="display:flex;flex-direction:column;flex:1;">
+      <header class="mobile-header">
+        <div>
+          <div id="drv-header-name" style="font-weight:700;font-size:15px;">Haydovchi</div>
+          <div id="drv-header-truck" style="font-size:11.5px;color:#93c5fd;">Truck: -</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <a href="/" class="btn btn-outline btn-sm" style="background:#1e293b;color:#fff;border-color:#334155;">Web</a>
+          <button id="drv-logout" type="button" class="btn btn-danger btn-sm">Chiqish</button>
+        </div>
+      </header>
+
+      <main id="drv-main" class="mobile-body"></main>
+
+      <nav class="bottom-nav">
+        <button type="button" class="bnav-btn active" data-tab="loads">
+          <span>Yuklarim</span>
+        </button>
+        <button type="button" class="bnav-btn" data-tab="gps">
+          <span>GPS &amp; HOS</span>
+        </button>
+        <button type="button" class="bnav-btn" data-tab="chat">
+          <span>Chat</span>
+        </button>
+        <button type="button" class="bnav-btn" data-tab="expenses">
+          <span>Xarajat/Hujjat</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/driver.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iskandar TMS — Transport va Logistika Boshqaruv Tizimi</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <div id="login-view" class="login-shell">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-logo">IT</div>
+        <div>
+          <h1 style="margin:0;font-size:21px;">Iskandar TMS</h1>
+          <div style="font-size:12px;color:#64748b;">Transport &amp; Fleet Management System</div>
+        </div>
+      </div>
+      <p class="login-sub">Yuk tashish, dispetcherlik, moliya, hujjatlar va AI boshqaruv platformasiga kiring.</p>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-username">Login (Username)</label>
+          <input id="login-username" type="text" placeholder="masalan: owner" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Parol</label>
+          <input id="login-password" type="password" value="123456" required autocomplete="current-password">
+        </div>
+        <div id="login-error" class="alert-item danger hidden" style="margin-bottom:12px;"></div>
+        <button type="submit" class="btn btn-primary btn-block">Tizimga kirish</button>
+      </form>
+
+      <div class="demo-roles">
+        <div class="demo-roles-title">Tezkor Demo Kirish (Parol: 123456)</div>
+        <div class="demo-grid">
+          <button type="button" class="demo-btn" data-user="owner">Owner (Rahbar)</button>
+          <button type="button" class="demo-btn" data-user="admin">Admin</button>
+          <button type="button" class="demo-btn" data-user="dispatch">Dispatcher</button>
+          <button type="button" class="demo-btn" data-user="accountant">Accountant</button>
+          <button type="button" class="demo-btn" data-user="driver1">Driver</button>
+          <button type="button" class="demo-btn" data-user="broker1">Broker</button>
+        </div>
+        <div style="margin-top:12px;text-align:center;">
+          <a href="/driver" class="btn btn-outline btn-sm btn-block">Driver Mobil Ilovasini Ochish (/driver)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP LAYOUT -->
+  <div id="app-view" class="app-layout hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo" style="width:36px;height:36px;font-size:15px;">IT</div>
+        <div>
+          <div class="sidebar-title">Iskandar TMS</div>
+          <div id="sidebar-role" class="sidebar-role">-</div>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="nav-list"></nav>
+
+      <div class="sidebar-footer">
+        <div style="font-size:12.5px;color:#e2e8f0;font-weight:600;" id="sidebar-user-name">-</div>
+        <a href="/driver" class="btn btn-outline btn-sm" style="background:#1e293b;color:#e2e8f0;border-color:#334155;">Driver Mobil UI</a>
+        <button id="logout-btn" type="button" class="btn btn-danger btn-sm">Chiqish</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h2 id="page-title" class="topbar-title">Dashboard</h2>
+        <div class="topbar-actions">
+          <button id="refresh-btn" type="button" class="btn btn-outline btn-sm">Yangilash</button>
+          <span id="topbar-user-badge" class="badge badge-info">-</span>
+        </div>
+      </header>
+
+      <main id="main-content" class="content"></main>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title" style="margin:0;font-size:17px;">Oyna</h3>
+        <button id="modal-close" type="button" class="btn btn-outline btn-sm">Yopish</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
